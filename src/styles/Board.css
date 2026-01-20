@@ -1,0 +1,68 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 50px);
+  grid-template-rows: repeat(10, 50px);
+  width: 500px;
+  height: 500px;
+  border: 4px solid #222;
+  margin: 20px auto;
+}
+
+/* Cell */
+.cell {
+  border: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  position: relative;
+}
+
+/* Zig-zag board coloring */
+.board .cell:nth-child(20n + 1),
+.board .cell:nth-child(20n + 3),
+.board .cell:nth-child(20n + 5),
+.board .cell:nth-child(20n + 7),
+.board .cell:nth-child(20n + 9),
+.board .cell:nth-child(20n + 12),
+.board .cell:nth-child(20n + 14),
+.board .cell:nth-child(20n + 16),
+.board .cell:nth-child(20n + 18),
+.board .cell:nth-child(20n + 20) {
+  background: #e6f7ff;
+}
+
+.board .cell:nth-child(20n + 2),
+.board .cell:nth-child(20n + 4),
+.board .cell:nth-child(20n + 6),
+.board .cell:nth-child(20n + 8),
+.board .cell:nth-child(20n + 10),
+.board .cell:nth-child(20n + 11),
+.board .cell:nth-child(20n + 13),
+.board .cell:nth-child(20n + 15),
+.board .cell:nth-child(20n + 17),
+.board .cell:nth-child(20n + 19) {
+  background: #5952d7;
+  color: white;
+}
+
+/* Player */
+.player {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-size: 18px;
+}
+
+/* Snake & ladder */
+.snake {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+.ladder {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
