@@ -6,24 +6,32 @@ type BoardProps = {
 };
 
 function Board({ position }: BoardProps) {
+  const size = 10;
+
+  const getCellNumber = (row: number, col: number) => {
+    const base = row * size;
+    return row % 2 === 0
+      ? base + col + 1
+      : base + (size - col);
+  };
+
   return (
     <div className="board">
-      {[...Array(100)].map((_, index) => {
-        const cellNumber = 100 - index;
+      {[...Array(size)].map((_, row) =>
+        [...Array(size)].map((_, col) => {
+          const cellNumber = getCellNumber(9 - row, col);
 
-        return (
-          <div key={cellNumber} className="cell">
-            {cellNumber}
-
-            <Player position={position} cellNumber={cellNumber} />
-
-            {cellNumber === 14 && <span className="snake">🐍</span>}
-            {cellNumber === 3 && <span className="ladder">🪜</span>}
-          </div>
-        );
-      })}
+          return (
+            <div key={cellNumber} className="cell">
+              <span className="cell-number">{cellNumber}</span>
+              <Player position={position} cellNumber={cellNumber} />
+            </div>
+          );
+        })
+      )}
     </div>
   );
 }
+
 
 export default Board;

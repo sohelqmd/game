@@ -4,6 +4,12 @@ import { useState } from "react";
 import Board from "./components/Board";
 import Dice from "./components/Dice";
 import snakesAndLadders from "./data/snakesandladders";
+import Connections from "./components/Connections";
+
+import { useEffect } from "react";
+import cellMessages from "./data/cellMessages";
+import { speakText } from "./utils/speech";
+
 
 function App() {
   const [position, setPosition] = useState<number>(0);
@@ -32,12 +38,27 @@ function App() {
     }
   }
 
+
+  useEffect(() => {
+  if (position === 0) return;
+
+  const message = cellMessages[position];
+
+  if (message) {
+    speakText(message);
+  }
+}, [position]);
+
+
   return (
      <div className="game-container">
       
       {/* LEFT SIDE */}
       <div className="left">
-        <Board position={position} />
+        <div className="board-wrapper">
+          <Connections />
+          <Board position={position} />
+        </div>
       </div>
 
       {/* RIGHT SIDE */}

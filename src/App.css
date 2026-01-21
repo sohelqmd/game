@@ -63,3 +63,9 @@
   padding: 20px;
   text-align: center;
 }
+
+.board-wrapper {
+  position: relative;
+  width: 500px;
+  height: 500px;
+}
